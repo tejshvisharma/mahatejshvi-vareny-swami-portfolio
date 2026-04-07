@@ -265,7 +265,7 @@ export default function ContactSection() {
             letterSpacing: "0.1em",
           }}
         >
-          © 2025 Mahatejshvi Vareny Swami · Built with Next.js + GSAP
+          © 2026 Mahatejshvi Vareny Swami · Built with Next.js + GSAP
           ScrollTrigger
         </p>
       </div>
