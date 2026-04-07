@@ -10,6 +10,7 @@ import ScrollPathObject from "../components/ScrollPathObject";
 export default function Home() {
   return (
     <main style={{ background: "var(--bg)" }}>
+      <Navbar />
       <ScrollPathObject />
       <HeroSection />
       <SkillsSection />

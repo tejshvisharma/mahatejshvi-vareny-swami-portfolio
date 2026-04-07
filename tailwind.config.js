@@ -1,12 +1,11 @@
-
 module.exports = {
-  content: ["./app*.{js,jsx}", "./components*.{js,jsx}"],
+  content: ["./app/**/*.{js,jsx}", "./components/**/*.{js,jsx}"],
   theme: {
     extend: {
       fontFamily: {
         display: ["'Syne'", "sans-serif"],
-        body:    ["'DM Sans'", "sans-serif"],
-        mono:    ["'JetBrains Mono'", "monospace"],
+        body: ["'DM Sans'", "sans-serif"],
+        mono: ["'JetBrains Mono'", "monospace"],
       },
     },
   },

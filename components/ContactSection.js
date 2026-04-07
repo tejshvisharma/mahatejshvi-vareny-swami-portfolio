@@ -6,14 +6,29 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const CONTACT_EMAIL = "tejshvisharma27@gmail.com";
+const CONTACT_PHONE_E164 = "+919430412075";
+const CONTACT_PHONE_LABEL = "+91 94304 12075";
+
 export default function ContactSection() {
   const sectionRef = useRef(null);
-  const line1Ref   = useRef(null);
-  const line2Ref   = useRef(null);
-  const subRef     = useRef(null);
-  const ctaRef     = useRef(null);
-  const linksRef   = useRef(null);
-  const footRef    = useRef(null);
+  const line1Ref = useRef(null);
+  const line2Ref = useRef(null);
+  const subRef = useRef(null);
+  const ctaRef = useRef(null);
+  const linksRef = useRef(null);
+  const footRef = useRef(null);
+
+  const emailHref = `mailto:${CONTACT_EMAIL}?subject=Full-Stack%20Internship%20Opportunity`;
+  const phoneHref = `tel:${CONTACT_PHONE_E164}`;
+
+  const openEmail = () => {
+    window.location.href = emailHref;
+  };
+
+  const openPhone = () => {
+    window.location.href = phoneHref;
+  };
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -26,35 +41,41 @@ export default function ContactSection() {
         },
       });
 
-      tl.fromTo(line1Ref.current,
+      tl.fromTo(
+        line1Ref.current,
         { opacity: 0, x: -80, filter: "blur(4px)" },
-        { opacity: 1, x: 0,  filter: "blur(0px)", duration: 1.0 }
+        { opacity: 1, x: 0, filter: "blur(0px)", duration: 1.0 },
       )
-      .fromTo(line2Ref.current,
-        { opacity: 0, x: 80, filter: "blur(4px)" },
-        { opacity: 1, x: 0,  filter: "blur(0px)", duration: 1.0 },
-        "-=0.75"
-      )
-      .fromTo(subRef.current,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.7 },
-        "-=0.5"
-      )
-      .fromTo(ctaRef.current,
-        { opacity: 0, y: 16 },
-        { opacity: 1, y: 0, duration: 0.6 },
-        "-=0.4"
-      )
-      .fromTo(linksRef.current,
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.5 },
-        "-=0.3"
-      )
-      .fromTo(footRef.current,
-        { opacity: 0 },
-        { opacity: 1, duration: 0.5 },
-        "-=0.2"
-      );
+        .fromTo(
+          line2Ref.current,
+          { opacity: 0, x: 80, filter: "blur(4px)" },
+          { opacity: 1, x: 0, filter: "blur(0px)", duration: 1.0 },
+          "-=0.75",
+        )
+        .fromTo(
+          subRef.current,
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.7 },
+          "-=0.5",
+        )
+        .fromTo(
+          ctaRef.current,
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.6 },
+          "-=0.4",
+        )
+        .fromTo(
+          linksRef.current,
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.5 },
+          "-=0.3",
+        )
+        .fromTo(
+          footRef.current,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.5 },
+          "-=0.2",
+        );
     }, sectionRef);
 
     return () => ctx.revert();
@@ -72,7 +93,6 @@ export default function ContactSection() {
         borderTop: "1px solid var(--border)",
       }}
     >
-      
       <div
         aria-hidden
         style={{
@@ -90,7 +110,6 @@ export default function ContactSection() {
       />
 
       <div style={{ position: "relative", zIndex: 1, textAlign: "center" }}>
-        
         <span
           style={{
             display: "block",
@@ -105,7 +124,6 @@ export default function ContactSection() {
           ── 05 / Contact
         </span>
 
-        
         <div
           style={{
             fontFamily: "var(--font-display)",
@@ -124,7 +142,6 @@ export default function ContactSection() {
           </div>
         </div>
 
-        
         <p
           ref={subRef}
           style={{
@@ -142,7 +159,6 @@ export default function ContactSection() {
           talk about how I can contribute to your team.
         </p>
 
-        
         <div
           ref={ctaRef}
           style={{
@@ -155,7 +171,9 @@ export default function ContactSection() {
           }}
         >
           <a
-            href="mailto:tejshvisharma27@gmail.com"
+            href={emailHref}
+            aria-label={`Send email to ${CONTACT_EMAIL}`}
+            title={`Email ${CONTACT_EMAIL}`}
             style={{
               fontFamily: "var(--font-body)",
               fontWeight: 500,
@@ -177,11 +195,14 @@ export default function ContactSection() {
               e.currentTarget.style.boxShadow =
                 "0 4px 24px rgba(0,229,160,0.3)";
             }}
+            onClick={openEmail}
           >
             Send Email
           </a>
           <a
-            href="tel:+919430412075"
+            href={phoneHref}
+            aria-label={`Call ${CONTACT_PHONE_LABEL}`}
+            title={`Call ${CONTACT_PHONE_LABEL}`}
             style={{
               fontFamily: "var(--font-body)",
               fontWeight: 400,
@@ -200,12 +221,12 @@ export default function ContactSection() {
               e.currentTarget.style.borderColor = "var(--border-hi)";
               e.currentTarget.style.color = "var(--mist)";
             }}
+            onClick={openPhone}
           >
-            +91 XXXXXXXX
+            {CONTACT_PHONE_LABEL}
           </a>
         </div>
 
-        
         <div
           ref={linksRef}
           style={{
@@ -253,7 +274,6 @@ export default function ContactSection() {
           ))}
         </div>
 
-        
         <p
           ref={footRef}
           style={{
